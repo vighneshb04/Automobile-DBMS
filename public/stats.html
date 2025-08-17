@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statistics</title>
+  <link rel="stylesheet" href="./assets/css/style1.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+   
+  </style>
+  <script defer src="./assets/js/stats.js"></script>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>Automobile System</h2>
+    <ul>
+      <li><a href="stats.html" class="active">Dashboard</a></li>
+      <li><a href="vehicle.html">Vehicles</a></li>
+      <li><a href="customer.html">Customers</a></li>
+      <li><a href="dealer.html">Dealers</a></li>
+      <li><a href="model.html">Models</a></li>
+      <li><a href="dash.html">Overall Table</a></li>
+      
+    </ul>
+  </div>
+  <div class="main-content">
+    <header>
+      <img src="./assets/images/logo1.png" alt="Logo" class="logo">
+      <h1>Statistics Dashboard</h1>
+      <button id="logout" onclick="location.href='index.html'">Logout</button>
+    </header>
+    <main>
+      <div class="stats-container">
+        <div class="stat-item">
+          <h3>Total Customers</h3>
+          <p id="total-customers">Loading...</p>
+        </div>
+        <div class="stat-item">
+          <h3>Total Cars Sold</h3>
+          <p id="total-cars-sold">Loading...</p>
+        </div>
+        <div class="stat-item">
+          <h3>Total Dealers</h3>
+          <p id="total-dealers">Loading...</p>
+        </div>
+        <div class="stat-item">
+          <h3>Total Models</h3>
+          <p id="total-models">Loading...</p>
+        </div>
+        <div class="stat-item">
+          <h3>Total Vehicles</h3>
+          <p id="total-vehicles">Loading...</p>
+        </div>
+      </div>
+
+      <!-- Pie Chart -->
+      <div class="pie-chart-container">
+        <h3>Data Representation</h3>
+        <canvas id="statsChart"></canvas>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', async () => {
+      try {
+        // Fetch statistics from the backend API
+        const response = await fetch('/api/stats');
+        const stats = await response.json();
+
+        // Update the HTML with the fetched data
+        document.getElementById('total-customers').textContent = stats.totalCustomers;
+        document.getElementById('total-cars-sold').textContent = stats.totalCarsSold;
+        document.getElementById('total-dealers').textContent = stats.totalDealers;
+        document.getElementById('total-models').textContent = stats.totalModels;
+        document.getElementById('total-vehicles').textContent = stats.totalVehicles;
+
+        // Pie Chart Representation
+        const ctx = document.getElementById('statsChart').getContext('2d');
+        const statsChart = new Chart(ctx, {
+          type: 'pie',
+          data: {
+            labels: ['Total Customers', 'Total Cars Sold', 'Total Dealers', 'Total Models', 'Total Vehicles'],
+            datasets: [{
+              label: 'Automobile System Statistics',
+              data: [
+                stats.totalCustomers,
+                stats.totalCarsSold,
+                stats.totalDealers,
+                stats.totalModels,
+                stats.totalVehicles
+              ],
+              backgroundColor: ['#3498db', '#e74c3c', '#f39c12', '#1abc9c', '#9b59b6'],
+              borderColor: '#fff',
+              borderWidth: 2
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: {
+                position: 'top',
+              },
+              tooltip: {
+                callbacks: {
+                  label: (tooltipItem) => `${tooltipItem.label}: ${tooltipItem.raw}`
+                }
+              }
+            }
+          }
+        });
+      } catch (error) {
+        console.error('Error fetching stats:', error);
+      }
+    });
+  </script>
+</body>
+</html>

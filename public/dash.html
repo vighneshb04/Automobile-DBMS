@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="./assets/css/style1.css">
+  <script defer src="./assets/js/dashboard.js"></script>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>Automobile System</h2>
+    <ul>
+      <li><a href="stats.html" >Dashboard</a></li>
+      <li><a href="vehicle.html">Vehicles</a></li>
+      <li><a href="customer.html">Customers</a></li>
+      <li><a href="dealer.html">Dealers</a></li>
+      <li><a href="model.html">Models</a></li>
+      <li><a href="dash.html" class="active">Overall Table</a></li>
+    </ul>
+  </div>
+  <div class="main-content">
+    <header>
+      <img src="./assets/images/logo1.png" alt="Logo" class="logo">
+      <h1>Vehicle Dashboard</h1>
+      <button id="logout" onclick="location.href='index.html'">Logout</button>
+    </header>
+    <main>
+      <div class="search-container">
+        <input type="text" id="search-bar" placeholder="Search by DID or Name">
+        
+      </div>
+      <table id="vehicle-table">
+        <thead>
+          <tr>
+            <th>DID</th>
+            <th>DNAME</th>
+            <th>DPHONE</th>
+            <th>DLOCATION</th>
+            <th>DEMAIL</th>
+            <th>VIN</th>
+            <th>VCOLOUR</th>
+            <th>VNAME</th>
+            <th>MID</th>
+            <th>MDATE</th>
+            <th>MPRICE</th>
+            <th>MNAME</th>
+            <th>GEAR TYPE</th>
+            <th>ENGINE TYPE</th>
+            <th>MODE</th>
+            <th>FID</th>
+            <th>BACK_CAM_SENSOR</th>
+            <th>INFOTAINMENT_SYSTEM</th>
+            <th>SEAT_COVER</th>
+            <th>FCOLOR</th>
+            <th>FPRICE</th>
+            <th>CID</th>
+            <th>CNAME</th>
+            <th>CEMAIL</th>
+            <th>CPHONE</th>
+            <th>PAYMENT_METHOD</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Rows will be dynamically populated by JavaScript -->
+        </tbody>
+      </table>
+    </main>
+  </div>
+
+  <!-- Edit/Add Modal -->
+  <div id="edit-modal" style="display: none;">
+    <div class="modal-content">
+      <span id="close-modal">&times;</span>
+      <h2 id="modal-title">Edit Record</h2>
+      <form id="edit-form">
+        <label for="did">DID:</label>
+        <input type="text" id="did" name="did" readonly>
+        <label for="dname">DNAME:</label>
+        <input type="text" id="dname" name="dname">
+        <label for="dphone">DPHONE:</label>
+        <input type="text" id="dphone" name="dphone">
+        <label for="dlocation">DLOCATION:</label>
+        <input type="text" id="dlocation" name="dlocation">
+        <label for="demail">DEMAIL:</label>
+        <input type="email" id="demail" name="demail">
+        <label for="vin">VIN:</label>
+        <input type="text" id="vin" name="vin">
+        <label for="vcolour">VCOLOUR:</label>
+        <input type="text" id="vcolour" name="vcolour">
+        <label for="vname">VNAME:</label>
+        <input type="text" id="vname" name="vname">
+        <label for="mid">MID:</label>
+        <input type="text" id="mid" name="mid">
+        <label for="mdate">MDATE:</label>
+        <input type="date" id="mdate" name="mdate">
+        <label for="mprice">MPRICE:</label>
+        <input type="number" id="mprice" name="mprice">
+        <label for="mname">MNAME:</label>
+        <input type="text" id="mname" name="mname">
+        <label for="gear_type">GEAR TYPE:</label>
+        <input type="text" id="gear_type" name="gear_type">
+        <label for="engine_type">ENGINE TYPE:</label>
+        <input type="text" id="engine_type" name="engine_type">
+        <label for="mode">MODE:</label>
+        <input type="text" id="mode" name="mode">
+        <label for="fid">FID:</label>
+        <input type="text" id="fid" name="fid">
+        <label for="back_cam_sensor">BACK CAM SENSOR:</label>
+        <input type="checkbox" id="back_cam_sensor" name="back_cam_sensor">
+        <label for="infotainment_system">INFOTAINMENT SYSTEM:</label>
+        <input type="checkbox" id="infotainment_system" name="infotainment_system">
+        <label for="seat_cover">SEAT COVER:</label>
+        <input type="text" id="seat_cover" name="seat_cover">
+        <label for="fcolor">FCOLOR:</label>
+        <input type="text" id="fcolor" name="fcolor">
+        <label for="fprice">FPRICE:</label>
+        <input type="number" id="fprice" name="fprice">
+        <label for="cid">CID:</label>
+        <input type="text" id="cid" name="cid">
+        <label for="cname">CNAME:</label>
+        <input type="text" id="cname" name="cname">
+        <label for="cemail">CEMAIL:</label>
+        <input type="email" id="cemail" name="cemail">
+        <label for="cphone">CPHONE:</label>
+        <input type="text" id="cphone" name="cphone">
+        <label for="payment_method">PAYMENT METHOD:</label>
+        <input type="text" id="payment_method" name="payment_method">
+        <button type="submit">Save Changes</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

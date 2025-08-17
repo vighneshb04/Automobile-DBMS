@@ -1,0 +1,46 @@
+# Compiled source
+*.class
+*.o
+*.so
+*.exe
+
+# Logs and databases
+*.log
+*.sql
+*.sqlite
+*.db
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Node.js (if using frontend)
+node_modules/
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+
+# Python (if using Python scripts)
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.env
+
+# Java (if using Java)
+*.jar
+*.war
+*.ear
+*.iml
+.idea/
+*.classpath
+*.project
+*.settings/
+
+# VSCode / Editors
+.vscode/
+*.swp
+
+# Environment & config
+.env
+*.local

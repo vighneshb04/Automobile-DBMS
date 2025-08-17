@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customers</title>
+  <link rel="stylesheet" href="./assets/css/style1.css">
+  <script defer src="./assets/js/customer.js"></script>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>Automobile System</h2>
+    <ul>
+      <li><a href="stats.html" >Dashboard</a></li>
+      <li><a href="vehicle.html">Vehicles</a></li>
+      <li><a href="customer.html" class="active">Customers</a></li>
+      <li><a href="dealer.html">Dealers</a></li>
+      <li><a href="model.html">Models</a></li>
+      <li><a href="dash.html">Overall Table</a></li>
+    </ul>
+  </div>
+  <div class="main-content">
+    <header>
+      <img src="./assets/images/logo1.png" alt="Logo" class="logo">
+      <h1>Customer Management</h1>
+      <button id="logout" onclick="location.href='index.html'">Logout</button>
+    </header>
+    <main>
+      <div class="search-container">
+        <input type="text" id="search-bar" placeholder="Search by CID or Name">
+      </div>
+      <table id="customer-table">
+        <thead>
+          <tr>
+            <th>CID</th>
+            <th>CNAME</th>
+            <th>CEMAIL</th>
+            <th>CPHONE</th>
+            <th>Amount Paid</th>
+            <th>Vehicle Name</th>
+            <th>Model</th>
+            <th>Features</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Rows will be dynamically populated by JavaScript -->
+        </tbody>
+      </table>
+      
+    </main>
+  </div>
+
+  <!-- Edit Modal -->
+  <form id="add-customer-form">
+    <input type="text" id="cid" placeholder="Customer ID" required />
+    <input type="text" id="cname" placeholder="Customer Name" required />
+    <input type="email" id="cemail" placeholder="Customer Email" required />
+    <input type="text" id="cphone" placeholder="Customer Phone" required />
+    <input type="number" id="amount_paid" placeholder="Amount Paid" required />
+    <input type="text" id="vehicle_name" placeholder="Vehicle Name" />
+    <input type="text" id="modal_name" placeholder="Model Name" />
+    <input type="text" id="extra_features" placeholder="Extra Features" />
+    <button type="submit">Add Customer</button>
+</form>
+
+</body>
+</html>

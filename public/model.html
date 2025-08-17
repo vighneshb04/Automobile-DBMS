@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Models</title>
+  <link rel="stylesheet" href="./assets/css/style1.css">
+  <script defer src="./assets/js/model.js"></script>
+</head>
+
+<body>
+  <div class="sidebar">
+    <h2>Automobile System</h2>
+    <ul>
+      <li><a href="stats.html">Dashboard</a></li>
+      <li><a href="vehicle.html">Vehicles</a></li>
+      <li><a href="customer.html">Customers</a></li>
+      <li><a href="dealer.html">Dealers</a></li>
+      <li><a href="model.html" class="active">Models</a></li>
+      <li><a href="dash.html">Overall Table</a></li>
+    </ul>
+  </div>
+  <div class="main-content">
+    <header>
+      <img src="./assets/images/logo1.png" alt="Logo" class="logo">
+      <h1>Model Management</h1>
+      <button id="logout" onclick="location.href='index.html'">Logout</button>
+    </header>
+    <main>
+      <div id="error-message" style="color: red; display: none;"></div>
+      <div id="loading" style="display: none;">Loading...</div>
+      <div class="search-container">
+        <input type="text" id="search-bar" placeholder="Search by Model ID or Name">
+      </div>
+      <table id="model-table">
+        <thead>
+          <tr>
+            <th>Model ID</th>
+            <th>Vehicle Name</th>
+            <th>Model Name</th>
+            <th>Manufacture Date</th>
+            <th>Gear Type</th>
+            <th>Engine Type</th>
+            <th>Mode</th>
+            <th>Price</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr id="no-records" style="display: none;">
+            <td colspan="9" style="text-align: center;">No records found</td>
+          </tr>
+        </tbody>
+      </table>
+    </main>
+  </div>
+
+  <!-- Add Model Form -->
+  <form id="add-model-form">
+    <input type="text" id="mid" placeholder="Model ID" required />
+    <input type="text" id="vname" placeholder="Vehicle Name" required />
+    <input type="text" id="mname" placeholder="Model Name" required />
+    <input type="date" id="manu_date" required />
+    <input type="text" id="geartype" placeholder="Gear Type" />
+    <input type="text" id="enginetype" placeholder="Engine Type" />
+    <select id="mode" required>
+      <option value="auto">Automatic</option>
+      <option value="manual">Manual</option>
+    </select>
+    <input type="number" id="price" placeholder="Price" required />
+    <button type="submit">Add Model</button>
+  </form>
+  <footer>
+    <p>© 2024 Automobile System</p>
+  </footer>
+</body>
+
+</html>
